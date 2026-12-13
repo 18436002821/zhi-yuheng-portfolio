@@ -1,0 +1,59 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f3ea"><meta name="description" content="走进向阳两居，体验七个 3D 视角与暖木风实景渲染。"><title>向阳两居 · 3D 户型漫游</title>
+<style>
+*{box-sizing:border-box;user-select:none}body{margin:0;background:radial-gradient(ellipse at 58% 36%,#fffef9,#e8e6dc);color:#243832;font:15px Arial,"Microsoft YaHei",sans-serif;overflow:hidden}canvas,#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none}button{border:none;background:#fffdf6eb;color:inherit;cursor:pointer;font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:40px;padding:0 19px;height:46px;box-shadow:0 3px 15px #21271a0d;white-space:nowrap;transition:.2s}button:hover{background:white;transform:translateY(-2px)}button:active{transform:scale(.97)}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header,aside,footer,nav,#hint,#labels,#stick,#map,#progress{position:fixed}header{left:3%;top:4%;display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:2px}header svg{width:35px;height:35px}nav{right:3%;top:4%;display:flex;gap:8px}aside{left:6%;top:48%;transform:translateY(-50%)}h1{font:600 clamp(42px,4.6vw,85px)/1.25 'Songti SC',SimSun,serif;margin:18px 0;letter-spacing:-.04em}small{font:12px monospace;letter-spacing:2px}p{letter-spacing:1px;margin:0 0 32px}#enter,#back{background:#203f36;color:white}#enter,#tour{height:52px;width:170px;margin-top:12px}#back,#stick,#map,.walk header,.walk #labels,.walk #intro,.walk #zoom,.walk #reset{display:none}.walk #back,.walk #map,.walk #stick{display:flex}.walk aside{top:4%;left:3%;transform:none;display:flex;gap:8px}.walk #tour{width:auto;height:46px;margin:0}#labels{inset:0;pointer-events:none}#labels button{position:absolute;pointer-events:auto;height:30px;font-size:13px;padding:0 11px;box-shadow:0 1px 6px #32231638;translate:-50% -50%;background:#fffdf4e8}#labels button:hover,footer .active{background:#28493d;color:white}footer{bottom:max(4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#fffef8ed;display:flex;max-width:94%;overflow:auto;padding:5px;border-radius:32px;box-shadow:0 4px 25px #24261b17;scrollbar-width:none}footer button{height:39px;box-shadow:none;background:none;font-size:14px}#hint{bottom:5%;right:3%;font-size:13px;opacity:.8;pointer-events:none}.walk #hint{background:#12221cbc;color:white;border-radius:30px;padding:9px 14px;bottom:106px;right:3%}#zoom{position:fixed;right:3%;top:45%;display:grid;gap:5px}#zoom button,#reset,#full{width:46px;padding:0}#stick{bottom:121px;left:5%;width:112px;height:112px;border-radius:100%;background:#fff6;border:1px solid #fffc;align-items:center;justify-content:center;touch-action:none}#stick b{border-radius:100%;background:#fff;width:43px;height:43px;box-shadow:0 2px 12px #0003}#map{left:auto;bottom:auto;top:110px;right:3%;width:122px;height:177px;background:#fffef5ed;border-radius:14px;box-shadow:0 3px 18px #0002;cursor:pointer}dialog{border:0;padding:0;border-radius:16px;overflow:hidden}dialog img{display:block;max-width:90vw;max-height:88dvh}dialog button{position:absolute;right:7px;top:7px;font-size:24px;background:#243832;color:white}dialog::backdrop{background:#0d1714ba}#progress{bottom:0;left:0;height:4px;background:#cae09a}#error{position:fixed;inset:35% 5% auto;text-align:center;padding:22px;background:white;z-index:10}
+@media(max-width:1120px){body:not(.walk) #hint{display:none}}
+@media(max-width:740px){header{font-size:13px;top:15px;left:4%}header svg{width:27px}nav,.walk aside{top:12px;gap:5px}button,.walk #tour,#reset,#full,#zoom button{height:39px;padding:0 12px;font-size:13px}#full,#reset,#zoom button{width:37px;padding:0}aside{left:5%;top:68px;transform:none}h1{font-size:32px;margin:0 0 5px}p{font-size:13px;margin:0}small{display:none}#enter,body:not(.walk) #tour{position:fixed;bottom:78px;width:43%;height:46px;font-size:15px}#enter{left:6%}body:not(.walk) #tour{right:6%}footer{bottom:16px;width:96%;justify-content:space-around}footer button{padding:0 6px;font-size:13px;flex:1;height:35px}#labels button{font-size:11px;height:23px;padding:0 7px}#zoom{top:64%}#map{width:78px;height:119px;top:67px}#stick{bottom:90px;width:97px;height:97px}.walk #hint{bottom:92px;font-size:11px}#back,.walk #tour{padding:0 10px}.walk #tour svg{display:none}}
+@media(max-height:530px){header,small,#hint{display:none}aside{top:40%;left:3%;transform:translateY(-45%)}h1{font-size:28px}p{margin-bottom:8px;font-size:12px}body:not(.walk) #tour,#enter{position:static;width:120px;height:37px}#stick{bottom:66px;width:80px;height:80px}#map{top:65px;width:75px;height:105px}footer{width:auto;bottom:6px}#labels button{font-size:10px;height:18px;padding:0 5px}}
+
+.walk nav,.walk aside,.walk #hint,.walk #labels,.walk #zoom,.walk header{display:none!important}
+.walk footer{z-index:4;background:rgba(255,253,247,.95);box-shadow:0 4px 22px #25170138;bottom:max(22px,env(safe-area-inset-bottom))}
+.walk footer button{transition:color .3s,background .3s}
+@media(max-width:740px){.walk footer{width:96%;padding:4px;display:grid;grid-template-columns:repeat(7,1fr)}.walk footer button{padding:0;font-size:clamp(11px,3.1vw,15px)}}
+#labels button{font-size:12px} @media(max-width:740px){#labels button{font-size:10px;padding:0 4px}}.loading #view:before{content:"正在载入室内光影…";position:fixed;top:46%;left:62%;transform:translate(-50%,-50%)}.loading aside{pointer-events:none}.guide{font-size:13px;margin:-14px 0 20px;color:#52645d}@media(max-width:740px){.guide{margin:6px 0;font-size:12px}}@media(max-height:530px){.guide{display:none}}</style><body class="loading">
+<div id=view></div><div id=labels></div>
+<header><svg viewBox="0 0 32 32"><path d="M2 28V12L16 3l14 9v16H2l14-9V3M16 19l14 9M9 23V12l7-5"/></svg>空间漫游</header>
+<nav><button id=plan><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 13h5m4 0h9M13 3v6m0 4v8"/></svg>原图</button><button id=reset title=重置视角><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id=full title=全屏><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></nav>
+<aside><div id=intro><small>实时 3D　/　暖木复古</small><h1>向阳两居</h1><p>61.5 ㎡ · 两室一厅 · 南向阳台</p><div class="guide">单指拖动环顾 · 双指缩放</div><button id=enter><svg viewBox="0 0 24 24"><path d="M2 21h20M5 21V3h12v18M5 3l8 3v15m-3-9v1"/></svg>走进家里</button></div><button id=back>全屋俯瞰</button><button id=tour>▶　自动带看</button></aside>
+<div id=zoom><button id=plus>＋</button><button id=minus>−</button></div><footer></footer><div id=hint>拖动旋转 · 滚轮缩放</div><dialog><img src="plan.webp" alt="原始户型尺寸图"><button>×</button></dialog>
+<script>document.querySelector('#plan').onclick=()=>document.querySelector('dialog').showModal();document.querySelector('dialog').onclick=e=>e.currentTarget.close();window.onerror=(m)=>{if(!document.querySelector('#error'))document.body.insertAdjacentHTML('beforeend','<div id=error>3D 加载遇到问题，请使用支持 WebGL 2 的浏览器并开启硬件加速。<br><button onclick="this.parentNode.remove();document.querySelector(\'dialog\').showModal()">查看户型图</button></div>')}</script>
+<style>
+#photo{position:fixed;inset:0;z-index:2;clip-path:inset(0 100% 0 0);transition:clip-path 1.55s cubic-bezier(.45,0,.2,1);pointer-events:none;overflow:hidden}
+#photo:before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(26px) brightness(.65)}
+#photo img{position:relative;width:100%;height:100%;object-fit:contain}
+#photo.shown{clip-path:inset(0);pointer-events:auto}
+#reveal{position:fixed;right:2%;top:48%;z-index:5;background:#24473ded;color:white;font-size:14px;box-shadow:0 3px 16px #15181038}
+#reveal[hidden]{display:none}
+#reveal:before{content:"";width:14px;height:14px;border:1px solid;border-radius:3px;background:linear-gradient(90deg,#fff 48%,transparent 48%)}
+@media(max-width:740px){#reveal{top:auto;bottom:84px;font-size:12px}.walk footer button{min-width:0}}
+@media(prefers-reduced-motion:reduce){#photo{transition:none}}
+</style><div id="photo"><img alt=""></div><button id="reveal" hidden>实景渲染</button>
+<style>
+html,body{width:100%;height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#homeBtn{display:none;position:fixed;top:calc(12px + env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:6}
+.walk #homeBtn{display:flex}
+.loading #view:before{left:50%;white-space:nowrap}
+@media(max-width:740px) and (min-height:531px){
+body:not(.walk) footer{display:none}
+header,body:not(.walk) nav{top:calc(12px + env(safe-area-inset-top))}
+body:not(.walk) aside{top:calc(66px + env(safe-area-inset-top))}
+body:not(.walk) #tour,#enter{bottom:calc(18px + env(safe-area-inset-bottom));height:50px}
+#zoom{display:none}
+#labels button{height:28px;font-size:11px;padding:0 7px}
+.walk footer{bottom:calc(10px + env(safe-area-inset-bottom));width:94%;display:grid;grid-template-columns:repeat(12,1fr);border-radius:25px;gap:2px;padding:5px}
+.walk footer button{grid-column:span 3;font-size:14px;height:42px}
+.walk footer button:nth-child(n+5){grid-column:span 4}
+#reveal{bottom:calc(117px + env(safe-area-inset-bottom));right:4%;height:42px;padding:0 15px;font-size:14px}
+#photo img{padding:calc(53px + env(safe-area-inset-top)) 0 calc(128px + env(safe-area-inset-bottom))}
+}
+@media(max-height:530px){
+.walk footer{display:flex;width:94%;max-width:620px;bottom:max(5px,env(safe-area-inset-bottom))}
+.walk footer button{padding:0 3px;flex:1;font-size:12px;height:36px}
+#reveal{top:12px;right:max(12px,env(safe-area-inset-right));height:38px}
+#photo img{padding-bottom:52px}
+body:not(.walk) footer{display:none}
+}
+</style>
+<button id="homeBtn" onclick="history.back()">‹　全屋</button>
+<script src="app.js?v=mobile1"></script></html>
