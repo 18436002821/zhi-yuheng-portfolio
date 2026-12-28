@@ -385,8 +385,8 @@ td img,td .noimage{border-radius:9px;margin-bottom:10px;width:100%;height:100px}
 .jx-tasks .jx-panel{padding-bottom:8px}
 .jx-tasks .jx-head{margin-bottom:5px}
 .jx-none{font-size:14px;padding:18px 6px;text-align:center;color:#798a9f}
-.jx-assist{position:fixed;right:24px;bottom:24px;z-index:14;width:54px;height:54px;background:radial-gradient(ellipse at 40% 36%,#fff 4%,#e1fcff 44%,#78daff 72%,#2697ff);border-radius:50%;box-shadow:0 4px 13px #1059ae27,inset 1px 2px 4px #ceeaff;}
-.jx-assist span{width:66%;height:48%;border-radius:44% 44% 47% 47%/50% 50% 68% 68%;border:2px solid white;box-shadow:0 1px 3px #0056c699;background:linear-gradient(#174283,#062351);display:flex;align-items:center;justify-content:center;gap:24%}
+.jx-assist{position:relative;width:39px;height:39px;flex-shrink:0;background:radial-gradient(ellipse at 40% 36%,#fff 4%,#e1fcff 44%,#78daff 72%,#2697ff);border-radius:50%;box-shadow:0 4px 13px #1059ae27,inset 1px 2px 4px #ceeaff;}
+.jx-assist span{width:72%;height:53%;border-radius:44% 44% 47% 47%/50% 50% 68% 68%;border:2px solid white;box-shadow:0 1px 3px #0056c699;background:linear-gradient(#174283,#062351);display:flex;align-items:center;justify-content:center;gap:24%}
 .jx-assist span:before,.jx-assist span:after{content:'';height:39%;width:12%;border-radius:50%;background:#73ffea;box-shadow:0 0 3px #57ffee}
 .jx-messages,.jx-me{max-width:920px;margin:0 auto}
 .jx-mecard{background:linear-gradient(110deg,#dff3ff,#eff7ff);padding:17px 19px;border-radius:14px;margin-bottom:12px;font-size:14px;color:#0f5280}
@@ -729,7 +729,7 @@ td img,td .noimage{border-radius:9px;margin-bottom:10px;width:100%;height:100px}
  #bottom button.on{color:#057ede!important}
  #bottom button.on svg{fill:#dcf0ff;stroke-width:2}
  #bottom button.on:first-child svg{fill:none;padding:3px;background:linear-gradient(135deg,#12bcff,#0873e8);color:white;border-radius:47%;height:27px;width:27px;stroke-width:2;box-shadow:0 2px 4px #1570d728}
- #bottom button .jx-badge{left:calc(50% + 5px);top:-2px;background:#f63b47}
+ #bottom button .jx-badge{left:calc(50% + 5px);right:auto;top:-2px;height:18px;min-width:18px;line-height:14px;padding:0 4px;font-size:11px;background:#f63b47}
  #tray{bottom:calc(70px + env(safe-area-inset-bottom))}
  #tray .btn{height:39px;box-shadow:0 4px 14px #105e9f33;padding:0 16px}
  .onDesk #top{height:51px;box-shadow:none;position:relative}
@@ -785,8 +785,8 @@ td img,td .noimage{border-radius:9px;margin-bottom:10px;width:100%;height:100px}
  .jx-row{gap:8px}
  .jx-tasks .jx-head{margin:0}
  .jx-tasks .jx-panel{padding-bottom:2px}
- .jx-assist{right:9px;bottom:calc(82px + env(safe-area-inset-bottom));width:45px;height:45px}
- .jx-board .jx-head{padding-right:5px}
+ .jx-assist{width:35px;height:35px;margin:-3px 0;box-shadow:0 2px 6px #12549e1f}
+ .jx-board .jx-head{gap:8px;padding-right:0}
  .jx-row>.jx-thumb{width:51px;height:41px}
  .jx-messages,.jx-me{padding:13px 14px}
  .jx-mecard{gap:10px;padding:14px}
@@ -804,7 +804,8 @@ td img,td .noimage{border-radius:9px;margin-bottom:10px;width:100%;height:100px}
  .jx-winline small{font-size:13px}
  .jx-tile{padding:9px}
  .jx-tile strong{font-size:14px}
- .jx-tile small em{font-size:12px}
+ .jx-tile small em{font-size:12px} .jx-tile small{font-size:11.5px}
+ .jx-board .jx-head{gap:6px}.jx-board .jx-head h2{white-space:nowrap}.jx-board .jx-more{font-size:12px}
  .jx-input input::placeholder{font-size:13px}
  .jx-panel{padding:10px}.jx-stats button{font-size:12px}
  .jx-row strong{font-size:14px}
@@ -1563,7 +1564,7 @@ const shortcuts=[
 const extraTools=[['二手房','type:0','home'],['租房','type:1','block'],['智能配盘','go:match','magic'],['选房单','go:picks','file'],['我的收藏','go:fav','heart'],['楼盘字典','go:dict','block'],['新增房源','newhome','plus'],['新增客户','newclient','people'],['预约带看','book','cal'],['批量导入','import','upload'],['微聊','go:chat','messages'],['客户跟进','due','user']]
 const periods=['今天','昨天','近7天','本月']
 const work=()=>db.work
-const schoolOf=x=>x.school??(x.town?x.town+'实验小学（示例）':'')
+const schoolOf=x=>x.school??(x.town&&+x.id>=10064&&+x.id<=10081?x.town+'实验小学（示例）':'')
 function setupDesk(){
  deskPeriod='今天'
  if(db.work)return
@@ -1604,8 +1605,8 @@ function deskTop(){
 }
 function bottomNav(){
  return [['desk','首页','front'],['chat','微聊','messages'],['homes','房源','home'],['people','客源','people'],['me','我的','user']].map(([k,t,ic])=>{
-  const on=k===page||k==='homes'&&['match','fav','dict','picks'].includes(page)
-  return `<button data-do="go:${k}" class="${on?'on':''}" ${on?'aria-current="page"':''}>${icon(ic,24)}${t}${k==='chat'?countTag(messages()):''}</button>`
+  const on=k===page||k==='homes'&&['match','fav','dict','picks'].includes(page)||k==='desk'&&page==='show'
+  return `<button data-do="go:${k}" aria-label="${t}" class="${on?'on':''}" ${on?'aria-current="page"':''}>${icon(ic,24)}${t}${k==='chat'?countTag(messages()):''}</button>`
  }).join('')
 }
 const wbRow=(act,title,desc='',tag='',art='')=>`<button class="jx-row" data-do="${act}">${art}<span><strong>${esc(title)}</strong>${desc?`<small>${esc(desc)}</small>`:''}</span>${tag?`<em>${esc(tag)}</em>`:''}${icon('next',15)}</button>`
@@ -1634,10 +1635,10 @@ function reportBlock(){
  return `<section class="jx-win"><div class="jx-winhead"><button data-do="wb:deals">成交战报</button>${x?see('wb:sharedeal:'+x.id,'去分享'):''}${cupArt}</div>${x?`<button class="jx-winline" data-do="wb:deals"><img src="${agentPic}" alt=""><span><strong>${agents[x.agent]}<i>·</i>${branches[x.branch]}</strong><small>${esc(dealLine(x))}</small></span><time>${dateTitle(x.date)}</time>${icon('next',15)}</button>`:wbRow('wb:deals','查看交易')}</section>`
 }
 function leadsBlock(){
- const item=visits()[0],c=item&&client(item.cid),h=item&&home(item.hid),recent=newStock(),x=recent[0]
- return `<section class="jx-leads"><div class="jx-head"><button class="jx-leadtitle" data-do="wb:leads">居信获客${icon('next',15)}</button>${see('go:match','智能配盘')}</div>
+ const item=visits()[0],c=item&&client(item.cid),recent=newStock(),x=recent[0]
+ return `<section class="jx-leads"><div class="jx-head"><button class="jx-leadtitle" aria-label="查看获客动态" data-do="wb:leads">居信获客${icon('next',15)}</button>${see('go:match','智能配盘')}</div>
  <div class="jx-duo"><button data-do="wb:visits" class="jx-tile"><span>${icon('eye',16)}访客动态${icon('next',13)}</span>
- ${c?`<strong><b class="jx-person">${esc(c.name[0])}</b>${esc(c.name)}</strong><small>${item.time} 浏览了${esc(h.name)}</small>`:'<small>暂无访问记录</small>'}</button>
+ ${c?`<strong><b class="jx-person">${esc(c.name[0])}</b>${esc(c.name)}</strong><small>${item.time} 浏览了房源</small>`:'<small>暂无访问记录</small>'}</button>
  <button data-do="wb:fresh" class="jx-tile"><span>${icon('fire',16,true)}7日上新${icon('next',13)}</span>${x?`<strong>${esc(x.name)}</strong><small><em>${x.price}${unit(x)}</em>${x.rooms}室 · ${x.sqm}㎡</small>`:'<small>近7天暂无新增房源</small>'}</button></div></section>`
 }
 const deskPeriods=d=>d&&(deskPeriod==='本月'?d.slice(0,7)===day().slice(0,7):deskPeriod==='近7天'?d>=day(-6)&&d<=day():d===(deskPeriod==='昨天'?day(-1):day()))
@@ -1655,7 +1656,7 @@ function boardData(){
  ]
 }
 function boardBlock(){
- return `<section class="jx-panel jx-board"><div class="jx-head"><h2>行程看板</h2>${select('period',periods,deskPeriod,'统计周期','plain')}${see('go:show','查看日程')}</div><div class="jx-stats">${boardData().map(([t,items],i)=>`<button data-do="wb:metric:${i}"><strong>${items.length}</strong>${t}</button>`).join('')}</div></section>`
+ return `<section class="jx-panel jx-board"><div class="jx-head"><h2>行程看板</h2>${select('period',periods,deskPeriod,'统计周期','plain')}${see('go:show','查看日程')}<button class="jx-assist" aria-label="居信助手" data-do="wb:assist"><span></span></button></div><div class="jx-stats">${boardData().map(([t,items],i)=>`<button data-do="wb:metric:${i}"><strong>${items.length}</strong>${t}</button>`).join('')}</div></section>`
 }
 function todayBlock(){
  const visits=pending(),contacts=due()
@@ -1667,7 +1668,7 @@ function dashboard(){
  return `<div class="jx-desk"><div class="jx-topline"><div><h1>工作台</h1><time>${+day().slice(5,7)}月${+day().slice(8)}日　星期${'日一二三四五六'[new Date(day()).getUTCDay()]}</time></div>${deskSearch()}${btn('quick','快捷新增','plus','primary')}</div>
  <div class="jx-main"><section class="jx-tools"><button class="jx-news" data-do="alerts">${icon('announcement',18)}<span>${prompt}</span>查看${icon('next',14)}</button>${shortcutGrid()}</section>
  <div class="jx-right">${reportBlock()}${leadsBlock()}</div></div>${boardBlock()}${todayBlock()}
- <button class="jx-assist" aria-label="居信助手" data-do="wb:assist"><span></span></button></div>`
+ </div>`
 }
 function chatPage(){
  const records=inbox()
